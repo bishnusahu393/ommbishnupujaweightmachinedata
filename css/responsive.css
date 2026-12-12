@@ -1,0 +1,348 @@
+/* ============================================================================
+   RESPONSIVE DESIGN (MOBILE, TABLET, LAPTOP & LARGE DESKTOP)
+   ============================================================================ */
+
+/* Large Tablets & Small Laptops (<= 1120px) */
+@media (max-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid,
+  .dashboard-lists-grid {
+    grid-template-columns: 1fr;
+  }
+  .chart-card.chart-wide {
+    grid-column: span 1;
+  }
+  .stock-metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .form-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .form-group.span-2-desktop {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tablets & Mobile Drawer Breakpoint (<= 880px) */
+@media (max-width: 880px) {
+  .desktop-only,
+  .quick-top-btn,
+  .user-meta {
+    display: none !important;
+  }
+
+  .mobile-menu-btn,
+  .mobile-search-toggle-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+    background: transparent;
+    border-color: rgba(255, 241, 214, 0.25);
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: min(286px, 84vw);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(73, 51, 38, 0.45);
+    z-index: 190;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    padding: 10px 14px;
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar-left {
+    flex: 1;
+  }
+
+  .topbar-search {
+    display: none;
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+
+  .topbar.mobile-search-open .topbar-search {
+    display: block;
+  }
+
+  .main-content {
+    padding: 16px 14px;
+  }
+
+  .page-header-bar > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(66px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #FFFFFF;
+    border-top: 1.5px solid var(--border);
+    box-shadow: 0 -6px 20px rgba(73, 51, 38, 0.08);
+    z-index: 150;
+  }
+
+  .mobile-nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+
+  .mobile-nav-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .mobile-nav-btn.active {
+    color: var(--maroon);
+  }
+}
+
+/* Smartphones (<= 640px) */
+@media (max-width: 640px) {
+  .kpi-grid,
+  .form-grid,
+  .form-grid-3,
+  .quick-actions-grid,
+  .receipt-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.span-2-desktop {
+    grid-column: auto;
+  }
+
+  .stock-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome-banner {
+    padding: 18px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 1.25rem;
+  }
+
+  .welcome-actions,
+  .form-actions-bar,
+  .form-actions-left,
+  .page-header-bar > div:last-child {
+    width: 100%;
+  }
+
+  .welcome-actions .btn,
+  .form-actions-left .btn,
+  .full-width-mobile {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .page-header-bar .btn {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 130px;
+  }
+
+  .filter-bar {
+    padding: 12px 14px;
+  }
+
+  .filter-bar select,
+  .filter-bar .btn {
+    flex: 1 1 auto;
+  }
+
+  .tabs-bar {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    min-width: 0;
+    flex: 1 1 100%;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+
+  .table-filters .form-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .totals-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .total-chip {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .card,
+  .step-card,
+  .chart-card {
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .chart-box {
+    height: 230px;
+  }
+
+  .receipt-sheet {
+    padding: 16px;
+  }
+
+  .receipt-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .receipt-header > div:last-child {
+    text-align: left !important;
+  }
+
+  .modal-card {
+    max-height: 92vh;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 14px 16px;
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    max-width: none;
+  }
+
+  /* Mobile card-stacked table layout for readable zero-horizontal-scroll tables */
+  .table-responsive {
+    border: none;
+    background: transparent;
+  }
+
+  .data-table.mobile-cards thead {
+    display: none;
+  }
+
+  .data-table.mobile-cards tbody tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .data-table.mobile-cards tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 2px;
+    border-bottom: 1px dashed #F1E4D0;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .data-table.mobile-cards tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .data-table.mobile-cards tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .data-table.mobile-cards tfoot,
+  .data-table.mobile-cards tfoot tr {
+    display: block;
+  }
+
+  .data-table.mobile-cards tfoot td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .table-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* Extra-Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .topbar-page-info h1 {
+    font-size: 1.08rem;
+  }
+
+  .stock-metrics-grid,
+  .totals-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header-bar .btn {
+    flex: 1 1 100%;
+  }
+
+  .mobile-nav-btn {
+    font-size: 0.66rem;
+  }
+}

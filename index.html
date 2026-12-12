@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weighing Scale Business Management System</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/forms.css" />
+  <link rel="stylesheet" href="./css/tables.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+
+<body>
+  <div id="app-loader" class="app-loader">
+    <div class="loader-card">
+      <img src="./assets/logo.png" alt="Logo" class="loader-logo" />
+      <div class="spinner-ring"></div>
+      <p>Loading your business workspace...</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <img id="sidebar-logo" src="./assets/logo.png" alt="Business Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span id="sidebar-business-name" class="brand-title">Weighing Scale</span>
+          <span class="brand-subtitle">Business Manager</span>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="icon-btn sidebar-close-btn" aria-label="Close menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item nav-highlight-sale" data-page="new-sale">
+          <i data-lucide="shopping-bag"></i>
+          <span>New Sale</span>
+        </button>
+        <button type="button" class="nav-item nav-highlight-purchase" data-page="purchases">
+          <i data-lucide="package-plus"></i>
+          <span>Purchase Stock</span>
+        </button>
+        <button type="button" class="nav-item" data-page="inventory">
+          <i data-lucide="boxes"></i>
+          <span>Inventory</span>
+        </button>
+        <button type="button" class="nav-item" data-page="customers">
+          <i data-lucide="users"></i>
+          <span>Customers</span>
+        </button>
+        <button type="button" class="nav-item" data-page="dealers">
+          <i data-lucide="truck"></i>
+          <span>Dealers</span>
+        </button>
+        <button type="button" class="nav-item" data-page="reports">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Monthly Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-page="transactions">
+          <i data-lucide="history"></i>
+          <span>Transaction History</span>
+        </button>
+        <button type="button" class="nav-item" data-page="instruments">
+          <i data-lucide="scale"></i>
+          <span>Instrument Management</span>
+        </button>
+        <button type="button" class="nav-item" data-page="settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-collapse-btn" class="btn btn-cream btn-sm btn-block desktop-only">
+          <i data-lucide="panel-left-close"></i>
+          <span>Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-page-info">
+            <h1 id="topbar-page-title">Dashboard</h1>
+            <span id="topbar-date" class="topbar-date"></span>
+          </div>
+        </div>
+
+        <div class="topbar-search">
+          <i data-lucide="search"></i>
+          <input type="search" id="global-search-input" placeholder="Search instruments, customers, dealers..."
+            aria-label="Global search" />
+          <div id="global-search-results" class="global-search-results hidden"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="mobile-search-toggle-btn" class="icon-btn mobile-search-toggle-btn" aria-label="Search">
+            <i data-lucide="search"></i>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm quick-top-btn" data-nav="new-sale">
+
+            <i data-lucide="plus-circle"></i>
+            <span>New Sale</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm quick-top-btn" data-nav="purchases">
+            <i data-lucide="package-plus"></i>
+            <span>Purchase</span>
+          </button>
+          <div class="user-chip" id="user-profile-chip" title="Account & Settings">
+            <div class="user-avatar" id="user-avatar-initials">BO</div>
+            <div class="user-meta">
+              <span id="user-display-name" class="user-name">Owner</span>
+              <span id="user-display-role" class="user-role">Business Owner</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Page View Container -->
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Quick Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation">
+      <button type="button" class="mobile-nav-btn active" data-page="dashboard">
+        <i data-lucide="home"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-page="new-sale">
+        <i data-lucide="shopping-bag"></i>
+        <span>New Sale</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-page="purchases">
+        <i data-lucide="package-plus"></i>
+        <span>Purchase</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-page="inventory">
+        <i data-lucide="boxes"></i>
+        <span>Stock</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" id="mobile-more-btn">
+        <i data-lucide="grid"></i>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Print Area Container (used for receipts & reports) -->
+  <div id="print-root" class="print-root"></div>
+
+  <!-- CDN Libraries -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <!-- Main Application Entry -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
